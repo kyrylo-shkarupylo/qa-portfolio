@@ -1,4 +1,4 @@
-const BASE_URL = "https://qa-portfolio-api-sn2r.onrender.com";
+const BASE_URL = "/api";
 
 export const login = async (login, password) => {
   const response = await fetch(`${BASE_URL}/login`, {
