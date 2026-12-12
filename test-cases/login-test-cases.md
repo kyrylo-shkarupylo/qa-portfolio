@@ -23,8 +23,8 @@
 **Expected Result:**
 
 - User is successfully authenticated.
-- User is redirected to the Dashboard page.
-- Dashboard is displayed correctly.
+- User is redirected to the Products page.
+- Products is displayed correctly.
 - The user can access the products table.
 
 **Postconditions:**
@@ -34,8 +34,8 @@
 **Actual Result:**
 
 - User is successfully authenticated.
-- User is redirected to the Dashboard page.
-- Dashboard is displayed correctly.
+- User is redirected to the Products page.
+- Products is displayed correctly.
 - The user can access the products table.
 
 **Status:**
@@ -76,8 +76,8 @@ Passed
 - The user remains on the Login page.
 - The user is not authenticated.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-03 — Login with exactly minimum characters
 
@@ -87,7 +87,8 @@ Passed
 
 - User with a 3-character login is registered in the system.
 - Login page is accessible.
-  **Test Data:**
+
+**Test Data:**
 
 - Login: `abc`
 - Password: `Admin1234`
@@ -104,8 +105,9 @@ Passed
 - The Login field accepts the value abc.
 - No validation error about the minimum Login length is displayed.
 - The user is successfully authenticated.
-- The user is redirected to the Dashboard page.
-  **Actual Result:**
+- The user is redirected to the Products page.
+
+**Actual Result:**
 
 - The Login field accepts abc.
 - No validation error about the minimum Login length is displayed.
@@ -151,8 +153,8 @@ Passed
 - The user is not authenticated.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-05 - Password without uppercase letter
 
@@ -190,8 +192,8 @@ Passed
 - The user is not authenticated.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-06 - Password without digit
 
@@ -229,8 +231,8 @@ Passed
 - The user is not authenticated.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-07 - Invalid password meeting password requirements
 
@@ -270,8 +272,8 @@ Passed
 - An "Invalid credentials" message is displayed.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-08 — Empty Login field
 
@@ -307,8 +309,8 @@ Passed
 - The user is not authenticated.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-09 — Empty Password field
 
@@ -344,8 +346,8 @@ Passed
 - The user is not authenticated.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-10 — Both Login and Password fields are empty.
 
@@ -385,8 +387,8 @@ Passed
 - The user is not authenticated.
 - The user remains on the Login page.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-LOGIN-11 — Login with three whitespace characters
 
