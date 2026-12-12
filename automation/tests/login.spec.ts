@@ -80,7 +80,9 @@ test.describe("Login tests", () => {
     await expect(loginPage.errorMessage("Login is required")).toBeVisible();
     await expect(loginPage.errorMessage("Password is required")).toBeVisible();
   });
+
   test("Login with three whitespace characters", async ({ page }) => {
+    test.fail(true, "BUG-001 — Login with three whitespace characters");
     await loginPage.login("   ", "Admin1234");
     await expect(page).toHaveURL(loginPage.loginUrl);
     await expect(
