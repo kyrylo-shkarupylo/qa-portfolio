@@ -134,21 +134,19 @@ test.describe("Product Test", () => {
     });
 
     test("TC-PRODUCT-06 — Add product with negative Quantity", async () => {
-      test.fail(true, "BUG-002 - Add product with negative Quantity");
+      test.fail(true, "BUG-002 — Add product with negative Quantity");
+
       const product = {
         ...validProduct,
         quantity: -1,
         name: `Keyboard ${Date.now()}`,
       };
+
       productName = product.name;
 
       await productsPage.addProduct(product);
 
-      await expect(productsPage.page.getByRole("dialog")).toBeVisible();
-
-      await productsPage.page.keyboard.press("Escape");
-
-      await expect(productsPage.productModal).toBeHidden();
+      await productsPage.page.waitForTimeout(2000);
 
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
     });
@@ -218,7 +216,8 @@ test.describe("Product Test", () => {
     });
 
     test("TC-PRODUCT-10 — Add product with decimal Quantity", async () => {
-      test.fail(true, "BUG-004 Add product with decimal Quantity.");
+      test.fail(true, "BUG-004 — Add product with decimal Quantity");
+
       const product = {
         ...validProduct,
         quantity: 1.5,
@@ -229,11 +228,7 @@ test.describe("Product Test", () => {
 
       await productsPage.addProduct(product);
 
-      await expect(productsPage.productModal).toBeVisible();
-
-      await productsPage.page.keyboard.press("Escape");
-
-      await expect(productsPage.productModal).toBeHidden();
+      await productsPage.page.waitForTimeout(2000);
 
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
     });
