@@ -1,0 +1,86 @@
+import { Locator, Page, expect } from "@playwright/test";
+
+export type ProductData = {
+  category: string;
+  name: string;
+  quantity: string | number;
+  price: string | number;
+  photoURL?: string;
+  description?: string;
+};
+
+export class ProductsPage {
+  readonly page: Page;
+  readonly productURL: string;
+  readonly addProductBtn: Locator;
+  readonly inputCategory: Locator;
+  readonly inputName: Locator;
+  readonly inputQuantity: Locator;
+  readonly inputPrice: Locator;
+  readonly inputPhotoUrl: Locator;
+  readonly inputDescription: Locator;
+  readonly submitProductBtn: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.productURL = "/product";
+    this.addProductBtn = page.getByRole("button", { name: "Add Product" });
+    this.inputCategory = page.getByRole("textbox", { name: "category" });
+    this.inputName = page.getByRole("textbox", { name: "name" });
+    this.inputQuantity = page.getByRole("spinbutton", { name: "quantity" });
+    this.inputPrice = page.getByRole("spinbutton", { name: "price" });
+    this.inputPhotoUrl = page.getByRole("textbox", { name: "photo" });
+    this.inputDescription = page.getByRole("textbox", { name: "description" });
+    this.submitProductBtn = page.getByRole("button", { name: "submit" });
+  }
+
+  async addProduct(data: ProductData): Promise<void> {
+    await this.addProductBtn.click();
+    await this.inputCategory.fill(data.category);
+    await this.inputName.fill(data.name);
+    await this.inputQuantity.fill(String(data.quantity));
+    await this.inputPrice.fill(String(data.price));
+
+    if (data.description !== undefined) {
+      await this.inputDescription.fill(data.description);
+    }
+    await this.submitProductBtn.click();
+  }
+  async deleteProduct(name: string): Promise<void> {
+    const row = this.productRow(name);
+    const deleted = this.page.waitForResponse(
+      (r) => r.request().method() === "DELETE",
+    );
+    await row.locator("button.MuiIconButton-colorError").click();
+    await deleted;
+    await expect(row).toHaveCount(0);
+  }
+  productRow(name: string): Locator {
+    return this.page.getByRole("row").filter({ hasText: name });
+  }
+  async editProduct(currentName: string, data: ProductData): Promise<void> {
+    await this.productRow(currentName)
+      .locator("button.MuiIconButton-colorSuccess")
+      .click();
+    await this.inputCategory.fill(data.category);
+    await this.inputName.fill(data.name);
+    await this.inputQuantity.fill(String(data.quantity));
+    await this.inputPrice.fill(String(data.price));
+    if (data.photoURL !== undefined) {
+      await this.inputPhotoUrl.fill(data.photoURL);
+    }
+
+    if (data.description !== undefined) {
+      await this.inputDescription.fill(data.description);
+    }
+
+    await this.submitProductBtn.click();
+  }
+  async isFieldMissing(field: Locator): Promise<void> {
+    const isMissing = await field.evaluate(
+      (element) => (element as HTMLInputElement).validity.valueMissing,
+    );
+
+    expect(isMissing).toBe(true);
+  }
+}

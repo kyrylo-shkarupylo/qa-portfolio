@@ -349,7 +349,7 @@ Passed
 **Status:**
 Passed
 
-### TC-LOGIN-10 — Both Login and Password fields are empty.
+### TC-LOGIN-10 — Both Login and Password fields are empty
 
 **Priority:** High  
 **Type:** Functional

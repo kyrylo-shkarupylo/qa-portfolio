@@ -45,8 +45,8 @@
 - The product contains entered Category, Name, Quantity and Price.
 - PhotoURL and Description fields can remain empty.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-02 — Add product without Category
 
@@ -91,8 +91,8 @@
 - The product is not added.
 - The newly added product does not appear in the Products table.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-03 — Add product without Name
 
@@ -136,8 +136,9 @@
 - A validation message is displayed indicating that the Name field is required.
 - The product is not added.
 - The newly added product does not appear in the Products table.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-04 — Add product without Quantity.
 
@@ -181,8 +182,9 @@
 - A validation message is displayed indicating that the Quantity field is required.
 - The product is not added.
 - The product does not appear in the Products table.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-05 — Add product without Price.
 
@@ -226,8 +228,9 @@
 - A validation message is displayed indicating that the Price field is required.
 - The product is not added.
 - The newly added product does not appear in the Products table.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-06 — Add product with negative Quantity
 
@@ -432,7 +435,8 @@ Passed.
 - Price: 49.99
 - Photo URL: [empty]
 - Description: [empty]
-  **Steps:**
+
+**Steps:**
 
 1. Click the Add Product button.
 2. Enter Electronics in the Category field.
@@ -448,7 +452,8 @@ Passed.
 - A validation message is displayed indicating that the Quantity must be a whole number.
 - The product is not added.
 - The product does not appear in the Products table.
-  **Actual Result:**
+
+**Actual Result:**
 
 - The product is successfully added with Quantity 1.5.
 - No validation message is displayed.
@@ -477,7 +482,7 @@ Failed.
 - Photo URL: [empty]
 - Description: [empty]
 
-  **Steps:**
+**Steps:**
 
 1. Click the Edit button for the product.
 2. Change the Category from Electronics to Clothes.
@@ -498,8 +503,8 @@ Failed.
 - The product is successfully updated.
 - The updated Category, Name, Quantity, and Price are displayed in the Products table.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-12 — Edit without Category
 
@@ -552,8 +557,8 @@ New values:
 - The product is not updated.
 - The product does not appear in the Products table with the new values.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-13 — Edit without Name
 
@@ -606,8 +611,9 @@ New values:
   is required.
 - The product is not updated.
 - The product does not appear in the Products table with the new values.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-14 — Edit without Quantity
 
@@ -660,8 +666,9 @@ New values:
   is required.
 - The product is not updated.
 - The product does not appear in the Products table with the new values.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-15 — Edit without Price
 
@@ -714,8 +721,9 @@ New values:
   is required.
 - The product is not updated.
 - The product does not appear in the Products table with the new values.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-16 — Edit with negative Quantity
 
@@ -761,7 +769,7 @@ New values:
 - The product is not updated.
 - The product does not appear in the Products table with the new values.
 
-  **Actual Result:**
+**Actual Result:**
 
 The product is successfully updated with Quantity -1.
 No validation message is displayed.
@@ -814,13 +822,14 @@ New values:
 - The product is not updated.
 - The product does not appear in the Products table with the new values.
 
-  **Actual Result:**
+**Actual Result:**
 
 - The product is successfully updated with Price -1.
 - No validation message is displayed.
 - The product appears in the Products table with Price -1.
-  **Status:**
-  Failed
+
+**Status:**
+Failed
 
 ### TC-PRODUCT-18 — Edit with Quantity=0
 
@@ -872,8 +881,8 @@ New values:
 - No validation message is displayed.
 - The product appear in the Products table with Quantity = 0.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-19 — Edit with decimal Quantity
 
@@ -919,13 +928,14 @@ New values:
 - The product is not updated.
 - The product does not appear in the Products table with Quantity 1.5.
 
-  **Actual Result:**
+**Actual Result:**
 
 - The product is successfully updated with Quantity 1.5.
 - No validation message is displayed.
 - The product appears in the Products table with Quantity 1.5.
-  **Status:**
-  Failed
+
+**Status:**
+Failed
 
 ### TC-PRODUCT-20 — Delete existing product
 
@@ -953,8 +963,8 @@ New values:
 - The product is successfully deleted.
 - The deleted product does not appear in the Products table.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-21 — Open product catalog
 
@@ -967,7 +977,7 @@ New values:
 - Dashboard page is open.
 - At least one product exists in the Products table.
 
-  **Steps:**
+**Steps:**
 
 1. Click on Preview button.
 
@@ -1000,8 +1010,8 @@ New values:
 
 - The product card displays the product Name, Description, Price, Quantity, and Image.
 
-  **Status:**
-  Passed
+**Status:**
+Passed
 
 ### TC-PRODUCT-23 — Product without Photo URL
 
@@ -1014,7 +1024,7 @@ New values:
 - Catalog page is open.
 - A product without Photo URL exists in the Product table
 
-  **Steps:**
+**Steps:**
 
 1. Locate the product without Photo URL in the catalog.
 2. Observe the product card.
@@ -1030,8 +1040,9 @@ New values:
 - The product card is displayed.
 - The product card displays the Name, Description, Price, and Quantity.
 - The image area is displayed as an empty white field.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
 
 ### TC-PRODUCT-24 — Product card with Quantity=0
 
@@ -1055,5 +1066,6 @@ A product with Quantity = 0 exists in the Products table.
 **Actual Result:**
 
 - The product card displays Quantity as 0.
-  **Status:**
-  Passed
+
+**Status:**
+Passed
