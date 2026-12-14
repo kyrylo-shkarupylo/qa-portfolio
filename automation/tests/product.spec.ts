@@ -4,6 +4,7 @@ import { ProductsPage } from "../pages/product.page";
 
 let productsPage: ProductsPage;
 let productName: string | undefined;
+let editedProductName: string | undefined;
 
 test.describe("Product Test", () => {
   test.beforeEach(async ({ authedPage }) => {
@@ -11,19 +12,25 @@ test.describe("Product Test", () => {
     productName = undefined;
   });
   test.afterEach(async () => {
-    if (productName !== undefined) {
-      const row = productsPage.productRow(productName);
+    for (const name of [productName, editedProductName]) {
+      if (name !== undefined) {
+        const row = productsPage.productRow(name);
 
-      const exists = await row
-        .waitFor({ state: "visible", timeout: 3000 })
-        .then(
-          () => true,
-          () => false,
-        );
-      if (exists) {
-        await productsPage.deleteProduct(productName);
+        const exists = await row
+          .waitFor({ state: "visible", timeout: 3000 })
+          .then(
+            () => true,
+            () => false,
+          );
+
+        if (exists) {
+          await productsPage.deleteProduct(name);
+        }
       }
     }
+
+    productName = undefined;
+    editedProductName = undefined;
   });
 
   test.describe("Add Product", () => {
@@ -31,12 +38,19 @@ test.describe("Product Test", () => {
       const product = { ...validProduct, name: `Keyboard ${Date.now()}` };
       productName = product.name;
       await productsPage.addProduct(product);
+      await expect(productsPage.productRow(product.name)).toBeVisible();
 
-      const row = productsPage.productRow(product.name);
-      await expect(row).toBeVisible();
-      await expect(row).toContainText(product.category);
-      await expect(row).toContainText(String(product.quantity));
-      await expect(row).toContainText(String(product.price));
+      await expect(productsPage.productCategory(product.name)).toHaveText(
+        product.category,
+      );
+
+      await expect(productsPage.productQuantity(product.name)).toHaveText(
+        String(product.quantity),
+      );
+
+      await expect(productsPage.productPrice(product.name)).toHaveText(
+        `$${product.price}`,
+      );
     });
 
     test("TC-PRODUCT-02 — Add product without Category", async () => {
@@ -46,11 +60,19 @@ test.describe("Product Test", () => {
         name: `Keyboard ${Date.now()}`,
       };
 
+      productName = product.name;
+
       await productsPage.addProduct(product);
 
+      await expect(productsPage.productModal).toBeVisible();
       await productsPage.isFieldMissing(productsPage.inputCategory);
+
+      await productsPage.page.keyboard.press("Escape");
+      await expect(productsPage.productModal).toBeHidden();
+
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
     });
+
     test("TC-PRODUCT-03 — Add product without Name", async () => {
       const product = {
         ...validProduct,
@@ -58,32 +80,56 @@ test.describe("Product Test", () => {
         category: `Electronics ${Date.now()}`,
       };
 
+      productName = product.category;
+
       await productsPage.addProduct(product);
+
+      await expect(productsPage.productModal).toBeVisible();
       await productsPage.isFieldMissing(productsPage.inputName);
+
+      await productsPage.page.keyboard.press("Escape");
+      await expect(productsPage.productModal).toBeHidden();
+
       await expect(productsPage.productRow(product.category)).toHaveCount(0);
     });
 
-    test("TC-PRODUCT-04 — Add product without Quantity.", async () => {
+    test("TC-PRODUCT-04 — Add product without Quantity", async () => {
       const product = {
         ...validProduct,
         quantity: "",
         name: `Keyboard ${Date.now()}`,
       };
 
+      productName = product.name;
+
       await productsPage.addProduct(product);
+
+      await expect(productsPage.productModal).toBeVisible();
       await productsPage.isFieldMissing(productsPage.inputQuantity);
+
+      await productsPage.page.keyboard.press("Escape");
+      await expect(productsPage.productModal).toBeHidden();
+
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
     });
 
-    test("TC-PRODUCT-05 — Add product without Price.", async () => {
+    test("TC-PRODUCT-05 — Add product without Price", async () => {
       const product = {
         ...validProduct,
         price: "",
         name: `Keyboard ${Date.now()}`,
       };
 
+      productName = product.name;
+
       await productsPage.addProduct(product);
+
+      await expect(productsPage.productModal).toBeVisible();
       await productsPage.isFieldMissing(productsPage.inputPrice);
+
+      await productsPage.page.keyboard.press("Escape");
+      await expect(productsPage.productModal).toBeHidden();
+
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
     });
 
@@ -109,17 +155,19 @@ test.describe("Product Test", () => {
 
     test("TC-PRODUCT-07 — Add product with negative Price", async () => {
       test.fail(true, "BUG-003 — Add product with negative Price");
+
       const product = {
         ...validProduct,
         price: -1,
         name: `Keyboard ${Date.now()}`,
       };
+
       productName = product.name;
-      const response = productsPage.page.waitForResponse(
-        (r) => r.request().method() === "POST",
-      );
+
       await productsPage.addProduct(product);
-      await response;
+
+      await productsPage.page.waitForTimeout(2000);
+
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
     });
 
@@ -131,12 +179,19 @@ test.describe("Product Test", () => {
       };
       productName = product.name;
       await productsPage.addProduct(product);
+      await expect(productsPage.productRow(product.name)).toBeVisible();
 
-      const row = productsPage.productRow(product.name);
-      await expect(row).toBeVisible();
-      await expect(row).toContainText(product.category);
-      await expect(row).toContainText(String(product.quantity));
-      await expect(row).toContainText(String(product.price));
+      await expect(productsPage.productCategory(product.name)).toHaveText(
+        product.category,
+      );
+
+      await expect(productsPage.productQuantity(product.name)).toHaveText(
+        String(product.quantity),
+      );
+
+      await expect(productsPage.productPrice(product.name)).toHaveText(
+        `$${product.price}`,
+      );
     });
 
     test("TC-PRODUCT-09 — Add product with Price = 0", async () => {
@@ -147,12 +202,19 @@ test.describe("Product Test", () => {
       };
       productName = product.name;
       await productsPage.addProduct(product);
+      await expect(productsPage.productRow(product.name)).toBeVisible();
 
-      const row = productsPage.productRow(product.name);
-      await expect(row).toBeVisible();
-      await expect(row).toContainText(product.category);
-      await expect(row).toContainText(String(product.quantity));
-      await expect(row).toContainText(String(product.price));
+      await expect(productsPage.productCategory(product.name)).toHaveText(
+        product.category,
+      );
+
+      await expect(productsPage.productQuantity(product.name)).toHaveText(
+        String(product.quantity),
+      );
+
+      await expect(productsPage.productPrice(product.name)).toHaveText(
+        `$${product.price}`,
+      );
     });
 
     test("TC-PRODUCT-10 — Add product with decimal Quantity", async () => {
@@ -393,6 +455,7 @@ test.describe("Product Test", () => {
         quantity: -1,
       };
 
+      editedProductName = edited.name;
       await productsPage.editProduct(product.name, edited);
 
       await productsPage.page.waitForTimeout(2000);
@@ -423,7 +486,7 @@ test.describe("Product Test", () => {
         name: `Clothes ${Date.now()}`,
         price: -1,
       };
-
+      editedProductName = edited.name;
       await productsPage.editProduct(product.name, edited);
 
       await productsPage.page.waitForTimeout(2000);
@@ -491,7 +554,7 @@ test.describe("Product Test", () => {
         name: `Clothes ${Date.now()}`,
         quantity: 1.5,
       };
-
+      editedProductName = edited.name;
       await productsPage.editProduct(product.name, edited);
 
       await productsPage.page.waitForTimeout(2000);
