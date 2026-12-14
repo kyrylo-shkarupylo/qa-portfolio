@@ -20,6 +20,7 @@ export class ProductsPage {
   readonly inputPhotoUrl: Locator;
   readonly inputDescription: Locator;
   readonly submitProductBtn: Locator;
+  readonly productModal: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -32,6 +33,7 @@ export class ProductsPage {
     this.inputPhotoUrl = page.getByRole("textbox", { name: "photo" });
     this.inputDescription = page.getByRole("textbox", { name: "description" });
     this.submitProductBtn = page.getByRole("button", { name: "submit" });
+    this.productModal = page.getByRole("dialog");
   }
 
   async addProduct(data: ProductData): Promise<void> {
@@ -55,9 +57,13 @@ export class ProductsPage {
     await deleted;
     await expect(row).toHaveCount(0);
   }
+
   productRow(name: string): Locator {
-    return this.page.getByRole("row").filter({ hasText: name });
+    return this.page.getByRole("row").filter({
+      has: this.page.getByRole("cell", { name, exact: true }),
+    });
   }
+
   async editProduct(currentName: string, data: ProductData): Promise<void> {
     await this.productRow(currentName)
       .locator("button.MuiIconButton-colorSuccess")
@@ -82,5 +88,22 @@ export class ProductsPage {
     );
 
     expect(isMissing).toBe(true);
+  }
+  async isFieldBelowMin(field: Locator): Promise<void> {
+    const isBelowMin = await field.evaluate(
+      (element) => (element as HTMLInputElement).validity.rangeUnderflow,
+    );
+
+    expect(isBelowMin).toBe(true);
+  }
+  productQuantity(name: string): Locator {
+    return this.productRow(name).getByRole("cell").nth(3);
+  }
+  productCategory(name: string): Locator {
+    return this.productRow(name).getByRole("cell").nth(1);
+  }
+
+  productPrice(name: string): Locator {
+    return this.productRow(name).getByRole("cell").nth(4);
   }
 }
