@@ -21,6 +21,7 @@ export class ProductsPage {
   readonly inputDescription: Locator;
   readonly submitProductBtn: Locator;
   readonly productModal: Locator;
+  readonly previewBtn: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -34,6 +35,7 @@ export class ProductsPage {
     this.inputDescription = page.getByRole("textbox", { name: "description" });
     this.submitProductBtn = page.getByRole("button", { name: "submit" });
     this.productModal = page.getByRole("dialog");
+    this.previewBtn = page.getByRole("button", { name: "Preview" });
   }
 
   async addProduct(data: ProductData): Promise<void> {
@@ -43,9 +45,13 @@ export class ProductsPage {
     await this.inputQuantity.fill(String(data.quantity));
     await this.inputPrice.fill(String(data.price));
 
+    if (data.photoURL !== undefined) {
+      await this.inputPhotoUrl.fill(data.photoURL);
+    }
     if (data.description !== undefined) {
       await this.inputDescription.fill(data.description);
     }
+
     await this.submitProductBtn.click();
   }
   async deleteProduct(name: string): Promise<void> {
@@ -65,13 +71,13 @@ export class ProductsPage {
   }
 
   async editProduct(currentName: string, data: ProductData): Promise<void> {
-    await this.productRow(currentName)
-      .locator("button.MuiIconButton-colorSuccess")
-      .click();
+    await this.openEditProduct(currentName);
+
     await this.inputCategory.fill(data.category);
     await this.inputName.fill(data.name);
     await this.inputQuantity.fill(String(data.quantity));
     await this.inputPrice.fill(String(data.price));
+
     if (data.photoURL !== undefined) {
       await this.inputPhotoUrl.fill(data.photoURL);
     }
@@ -105,5 +111,14 @@ export class ProductsPage {
 
   productPrice(name: string): Locator {
     return this.productRow(name).getByRole("cell").nth(4);
+  }
+
+  async openPreview(): Promise<void> {
+    await this.previewBtn.click();
+  }
+  async openEditProduct(name: string): Promise<void> {
+    await this.productRow(name)
+      .locator("button.MuiIconButton-colorSuccess")
+      .click();
   }
 }

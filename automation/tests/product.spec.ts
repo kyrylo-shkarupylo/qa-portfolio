@@ -1,6 +1,7 @@
 import { validProduct, editValidProduct } from "./../test-data/product.data";
 import { expect, test } from "../fixtures/auth.fixture";
 import { ProductsPage } from "../pages/product.page";
+import { PreviewPage } from "../pages/preview.page";
 
 let productsPage: ProductsPage;
 let productName: string | undefined;
@@ -10,8 +11,12 @@ test.describe("Product Test", () => {
   test.beforeEach(async ({ authedPage }) => {
     productsPage = new ProductsPage(authedPage);
     productName = undefined;
+    editedProductName = undefined;
   });
   test.afterEach(async () => {
+    if (productsPage.page.url().endsWith("/preview")) {
+      await productsPage.page.goBack();
+    }
     for (const name of [productName, editedProductName]) {
       if (name !== undefined) {
         const row = productsPage.productRow(name);
@@ -238,6 +243,9 @@ test.describe("Product Test", () => {
       const product = {
         ...validProduct,
         name: `Keyboard ${Date.now()}`,
+        photoURL:
+          "https://images.unsplash.com/photo-1587829741301-dc798b83add3",
+        description: "Mechanical keyboard with RGB backlight",
       };
 
       productName = product.name;
@@ -248,14 +256,16 @@ test.describe("Product Test", () => {
       const edited = {
         ...editValidProduct,
         name: `Shorts ${Date.now()}`,
+        photoURL:
+          "https://images.unsplash.com/photo-1591195853828-11db59a44f6b",
+        description: "Comfortable summer shorts",
       };
+
+      editedProductName = edited.name;
 
       await productsPage.editProduct(product.name, edited);
 
       await expect(productsPage.productRow(edited.name)).toBeVisible();
-
-      productName = edited.name;
-
       await expect(productsPage.productRow(product.name)).toHaveCount(0);
 
       await expect(productsPage.productCategory(edited.name)).toHaveText(
@@ -269,6 +279,19 @@ test.describe("Product Test", () => {
       await expect(productsPage.productPrice(edited.name)).toHaveText(
         `$${edited.price}`,
       );
+
+      await productsPage.openEditProduct(edited.name);
+
+      await expect(productsPage.productModal).toBeVisible();
+
+      await expect(productsPage.inputPhotoUrl).toHaveValue(edited.photoURL);
+
+      await expect(productsPage.inputDescription).toHaveValue(
+        edited.description,
+      );
+
+      await productsPage.page.keyboard.press("Escape");
+      await expect(productsPage.productModal).toBeHidden();
     });
 
     test("TC-PRODUCT-12 — Edit without Category", async () => {
@@ -559,6 +582,75 @@ test.describe("Product Test", () => {
 
       await expect(productsPage.productQuantity(product.name)).toHaveText(
         String(product.quantity),
+      );
+    });
+    test("TC-PRODUCT-20 — Delete existing product", async () => {
+      const product = {
+        ...validProduct,
+        name: `Shorts ${Date.now()}`,
+      };
+
+      productName = product.name;
+      await productsPage.addProduct(product);
+      await expect(productsPage.productRow(productName)).toBeVisible();
+      await productsPage.deleteProduct(productName);
+      await expect(productsPage.productRow(productName)).toHaveCount(0);
+    });
+    test("TC-PRODUCT-21 — Open product catalog", async ({ page }) => {
+      const previewPage = new PreviewPage(page);
+      const product = {
+        ...validProduct,
+        name: `Shorts ${Date.now()}`,
+      };
+
+      productName = product.name;
+      await productsPage.addProduct(product);
+      await expect(productsPage.productRow(productName)).toBeVisible();
+      await productsPage.openPreview();
+      await expect(page).toHaveURL(previewPage.previewURL);
+
+      await expect(previewPage.productName(productName)).toBeVisible();
+    });
+    test("TC-PRODUCT-22 — Product card displays product information", async ({
+      page,
+    }) => {
+      const previewPage = new PreviewPage(page);
+
+      const product = {
+        ...validProduct,
+        name: `Shorts ${Date.now()}`,
+        photoURL: "https://picsum.photos/id/237/400/300",
+        description: "Comfortable summer shorts",
+      };
+
+      productName = product.name;
+
+      await productsPage.addProduct(product);
+      await expect(productsPage.productRow(productName)).toBeVisible();
+
+      await productsPage.openPreview();
+      await expect(page).toHaveURL(previewPage.previewURL);
+
+      const card = previewPage.productCard(productName);
+
+      await expect(card).toBeVisible();
+      await expect(
+        card.getByRole("heading", { name: productName, exact: true }),
+      ).toBeVisible();
+      await expect(
+        card.getByText(`${product.price}₴`, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        card.getByText(`Кількість: ${product.quantity}`, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        card.getByText(product.description, { exact: true }),
+      ).toBeVisible();
+      await expect(card.getByRole("img")).toBeVisible();
+
+      await expect(card.getByRole("img")).toHaveCSS(
+        "background-image",
+        `url("${product.photoURL}")`,
       );
     });
   });
