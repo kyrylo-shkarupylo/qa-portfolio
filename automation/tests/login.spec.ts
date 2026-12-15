@@ -106,8 +106,9 @@ test.describe("Login tests", () => {
   test("TC-LOGIN-12 — Access protected page without authentication", async ({
     page,
   }) => {
-    await page.goto("/products");
+    const protectedUrl = new URL("/products", page.url()).href;
 
+    await page.goto(protectedUrl);
     await expect(page).toHaveURL(loginPage.loginUrl);
   });
   test("TC-LOGIN-13	Successful logout", async ({ page }) => {
@@ -117,7 +118,7 @@ test.describe("Login tests", () => {
     await productPage.logout();
     await expect(page).toHaveURL(loginPage.loginUrl);
   });
-  test("Access protected page after logout", async ({ page }) => {
+  test(" TC-LOGIN-14 Access protected page after logout", async ({ page }) => {
     const productsPage = new ProductsPage(page);
     await loginPage.login("abc", "Admin1234");
     await expect(page).toHaveURL(/products/);
