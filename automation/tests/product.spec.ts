@@ -516,7 +516,7 @@ test.describe("Product Test", () => {
         `$${product.price}`,
       );
     });
-    test("TC-PRODUCT-18 — Edit with Quantity=0", async () => {
+    test("TC-PRODUCT-18 — Edit with Quantity = 0", async () => {
       const product = {
         ...validProduct,
         name: `Shorts ${Date.now()}`,
@@ -652,6 +652,68 @@ test.describe("Product Test", () => {
         "background-image",
         `url("${product.photoURL}")`,
       );
+    });
+    test("TC-PRODUCT-23 — Product card without Photo URL", async ({ page }) => {
+      const previewPage = new PreviewPage(page);
+
+      const product = {
+        ...validProduct,
+        name: `Shorts ${Date.now()}`,
+        photoURL: "",
+        description: "Comfortable summer shorts",
+      };
+
+      productName = product.name;
+
+      await productsPage.addProduct(product);
+      await expect(productsPage.productRow(productName)).toBeVisible();
+
+      await productsPage.openPreview();
+      await expect(page).toHaveURL(previewPage.previewURL);
+
+      const card = previewPage.productCard(productName);
+
+      await expect(card).toBeVisible();
+
+      await expect(
+        card.getByRole("heading", { name: productName, exact: true }),
+      ).toBeVisible();
+
+      await expect(
+        card.getByText(product.description, { exact: true }),
+      ).toBeVisible();
+
+      await expect(
+        card.getByText(`${product.price}₴`, { exact: true }),
+      ).toBeVisible();
+
+      await expect(
+        card.getByText(`Кількість: ${product.quantity}`, { exact: true }),
+      ).toBeVisible();
+
+      await expect(card.getByRole("img")).toHaveCSS(
+        "background-image",
+        'url("https://placeholdpicsum.dev/photo/400/300")',
+      );
+    });
+    test("TC-PRODUCT-24 — Product card with Quantity = 0", async ({ page }) => {
+      const previewPage = new PreviewPage(page);
+      const product = {
+        ...validProduct,
+        name: `Shorts ${Date.now()}`,
+        quantity: 0,
+      };
+      productName = product.name;
+      await productsPage.addProduct(product);
+      await expect(productsPage.productRow(productName)).toBeVisible();
+      await productsPage.openPreview();
+      await expect(page).toHaveURL(previewPage.previewURL);
+
+      const card = previewPage.productCard(productName);
+      await expect(card).toBeVisible();
+      await expect(
+        card.getByText(`Кількість: ${product.quantity}`, { exact: true }),
+      ).toBeVisible();
     });
   });
 });

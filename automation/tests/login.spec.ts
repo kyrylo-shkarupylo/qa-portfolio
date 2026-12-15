@@ -1,3 +1,4 @@
+import { ProductsPage } from "../pages/product.page";
 import { LoginPage } from "./../pages/login.page";
 import { expect, test } from "@playwright/test";
 
@@ -36,7 +37,6 @@ test.describe("Login tests", () => {
   }) => {
     await loginPage.login("abc", "Less123");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
     await expect(
       loginPage.errorMessage("Password must contain at least 8 characters"),
     ).toBeVisible();
@@ -45,7 +45,6 @@ test.describe("Login tests", () => {
   test("TC-LOGIN-05 - Password without uppercase letter", async ({ page }) => {
     await loginPage.login("abc", "password123");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
     await expect(
       loginPage.errorMessage(
         "Password must contain at least one uppercase letter",
@@ -56,7 +55,7 @@ test.describe("Login tests", () => {
   test("TC-LOGIN-06 - Password without digit", async ({ page }) => {
     await loginPage.login("abc", "Password");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
+
     await expect(
       loginPage.errorMessage("Password must contain at least one digit"),
     ).toBeVisible();
@@ -67,21 +66,21 @@ test.describe("Login tests", () => {
   }) => {
     await loginPage.login("abc", "Passwor1");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
+
     await expect(loginPage.errorMessage("Invalid credentials")).toBeVisible();
   });
 
   test("TC-LOGIN-08 — Empty Login field", async ({ page }) => {
     await loginPage.login("", "Admin1234");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
+
     await expect(loginPage.errorMessage("Login is required")).toBeVisible();
   });
 
   test("TC-LOGIN-09 — Empty Password field", async ({ page }) => {
     await loginPage.login("abc", "");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
+
     await expect(loginPage.errorMessage("Password is required")).toBeVisible();
   });
 
@@ -90,7 +89,6 @@ test.describe("Login tests", () => {
   }) => {
     await loginPage.login("", "");
     await expect(page).toHaveURL(loginPage.loginUrl);
-    await expect(page).not.toHaveURL(/products/);
     await expect(loginPage.errorMessage("Login is required")).toBeVisible();
     await expect(loginPage.errorMessage("Password is required")).toBeVisible();
   });
@@ -104,5 +102,30 @@ test.describe("Login tests", () => {
     await expect(
       loginPage.errorMessage("Login cannot contain only whitespace characters"),
     ).toBeVisible();
+  });
+  test("TC-LOGIN-12 — Access protected page without authentication", async ({
+    page,
+  }) => {
+    await page.goto("/products");
+
+    await expect(page).toHaveURL(loginPage.loginUrl);
+  });
+  test("TC-LOGIN-13	Successful logout", async ({ page }) => {
+    const productPage = new ProductsPage(page);
+    await loginPage.login("abc", "Admin1234");
+    await expect(page).toHaveURL(/products/);
+    await productPage.logout();
+    await expect(page).toHaveURL(loginPage.loginUrl);
+  });
+  test("Access protected page after logout", async ({ page }) => {
+    const productsPage = new ProductsPage(page);
+    await loginPage.login("abc", "Admin1234");
+    await expect(page).toHaveURL(/products/);
+    const protectedUrl = page.url();
+    await productsPage.logout();
+    await expect(page).toHaveURL(loginPage.loginUrl);
+
+    await page.goto(protectedUrl);
+    await expect(page).toHaveURL(loginPage.loginUrl);
   });
 });

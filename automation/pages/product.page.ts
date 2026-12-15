@@ -22,6 +22,7 @@ export class ProductsPage {
   readonly submitProductBtn: Locator;
   readonly productModal: Locator;
   readonly previewBtn: Locator;
+  readonly logoutBtn: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -36,6 +37,7 @@ export class ProductsPage {
     this.submitProductBtn = page.getByRole("button", { name: "submit" });
     this.productModal = page.getByRole("dialog");
     this.previewBtn = page.getByRole("button", { name: "Preview" });
+    this.logoutBtn = page.getByRole("button", { name: "LOGOUT" });
   }
 
   async addProduct(data: ProductData): Promise<void> {
@@ -120,5 +122,8 @@ export class ProductsPage {
     await this.productRow(name)
       .locator("button.MuiIconButton-colorSuccess")
       .click();
+  }
+  async logout(): Promise<void> {
+    await this.logoutBtn.click();
   }
 }
