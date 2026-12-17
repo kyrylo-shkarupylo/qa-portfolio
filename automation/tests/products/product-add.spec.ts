@@ -9,6 +9,9 @@ test.describe("Add Product", () => {
   });
 
   test.afterEach(async ({ productsPage }) => {
+    if (await productsPage.productModal.isVisible()) {
+      await productsPage.closeProductModal();
+    }
     if (productName !== undefined) {
       const row = productsPage.productRow(productName);
 
@@ -33,19 +36,7 @@ test.describe("Add Product", () => {
     const product = { ...validProduct, name: `Keyboard ${Date.now()}` };
     productName = product.name;
     await productsPage.addProduct(product);
-    await expect(productsPage.productRow(product.name)).toBeVisible();
-
-    await expect(productsPage.productCategory(product.name)).toHaveText(
-      product.category,
-    );
-
-    await expect(productsPage.productQuantity(product.name)).toHaveText(
-      String(product.quantity),
-    );
-
-    await expect(productsPage.productPrice(product.name)).toHaveText(
-      `$${product.price}`,
-    );
+    await productsPage.expectProductData(product);
   });
 
   test("TC-PRODUCT-02 — Add product without Category", async ({
@@ -64,8 +55,7 @@ test.describe("Add Product", () => {
     await expect(productsPage.productModal).toBeVisible();
     await productsPage.isFieldMissing(productsPage.inputCategory);
 
-    await productsPage.page.keyboard.press("Escape");
-    await expect(productsPage.productModal).toBeHidden();
+    await productsPage.closeProductModal();
 
     await expect(productsPage.productRow(product.name)).toHaveCount(0);
   });
@@ -84,8 +74,7 @@ test.describe("Add Product", () => {
     await expect(productsPage.productModal).toBeVisible();
     await productsPage.isFieldMissing(productsPage.inputName);
 
-    await productsPage.page.keyboard.press("Escape");
-    await expect(productsPage.productModal).toBeHidden();
+    await productsPage.closeProductModal();
 
     await expect(productsPage.productRow(product.category)).toHaveCount(0);
   });
@@ -106,8 +95,7 @@ test.describe("Add Product", () => {
     await expect(productsPage.productModal).toBeVisible();
     await productsPage.isFieldMissing(productsPage.inputQuantity);
 
-    await productsPage.page.keyboard.press("Escape");
-    await expect(productsPage.productModal).toBeHidden();
+    await productsPage.closeProductModal();
 
     await expect(productsPage.productRow(product.name)).toHaveCount(0);
   });
@@ -128,8 +116,7 @@ test.describe("Add Product", () => {
     await expect(productsPage.productModal).toBeVisible();
     await productsPage.isFieldMissing(productsPage.inputPrice);
 
-    await productsPage.page.keyboard.press("Escape");
-    await expect(productsPage.productModal).toBeHidden();
+    await productsPage.closeProductModal();
 
     await expect(productsPage.productRow(product.name)).toHaveCount(0);
   });
@@ -184,19 +171,7 @@ test.describe("Add Product", () => {
     };
     productName = product.name;
     await productsPage.addProduct(product);
-    await expect(productsPage.productRow(product.name)).toBeVisible();
-
-    await expect(productsPage.productCategory(product.name)).toHaveText(
-      product.category,
-    );
-
-    await expect(productsPage.productQuantity(product.name)).toHaveText(
-      String(product.quantity),
-    );
-
-    await expect(productsPage.productPrice(product.name)).toHaveText(
-      `$${product.price}`,
-    );
+    await productsPage.expectProductData(product);
   });
 
   test("TC-PRODUCT-09 — Add product with Price = 0", async ({
@@ -209,19 +184,7 @@ test.describe("Add Product", () => {
     };
     productName = product.name;
     await productsPage.addProduct(product);
-    await expect(productsPage.productRow(product.name)).toBeVisible();
-
-    await expect(productsPage.productCategory(product.name)).toHaveText(
-      product.category,
-    );
-
-    await expect(productsPage.productQuantity(product.name)).toHaveText(
-      String(product.quantity),
-    );
-
-    await expect(productsPage.productPrice(product.name)).toHaveText(
-      `$${product.price}`,
-    );
+    await productsPage.expectProductData(product);
   });
 
   test("TC-PRODUCT-10 — Add product with decimal Quantity", async ({

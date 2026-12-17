@@ -26,7 +26,7 @@ export class ProductsPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.productURL = "/product";
+    this.productURL = "/products";
     this.addProductBtn = page.getByRole("button", { name: "Add Product" });
     this.inputCategory = page.getByRole("textbox", { name: "category" });
     this.inputName = page.getByRole("textbox", { name: "name" });
@@ -40,8 +40,7 @@ export class ProductsPage {
     this.logoutBtn = page.getByRole("button", { name: "LOGOUT" });
   }
 
-  async addProduct(data: ProductData): Promise<void> {
-    await this.addProductBtn.click();
+  private async fillProductForm(data: ProductData): Promise<void> {
     await this.inputCategory.fill(data.category);
     await this.inputName.fill(data.name);
     await this.inputQuantity.fill(String(data.quantity));
@@ -50,10 +49,15 @@ export class ProductsPage {
     if (data.photoURL !== undefined) {
       await this.inputPhotoUrl.fill(data.photoURL);
     }
+
     if (data.description !== undefined) {
       await this.inputDescription.fill(data.description);
     }
+  }
 
+  async addProduct(data: ProductData): Promise<void> {
+    await this.addProductBtn.click();
+    await this.fillProductForm(data);
     await this.submitProductBtn.click();
   }
   async deleteProduct(name: string): Promise<void> {
@@ -63,7 +67,6 @@ export class ProductsPage {
     );
     await row.locator("button.MuiIconButton-colorError").click();
     await deleted;
-    await expect(row).toHaveCount(0);
   }
 
   productRow(name: string): Locator {
@@ -74,20 +77,7 @@ export class ProductsPage {
 
   async editProduct(currentName: string, data: ProductData): Promise<void> {
     await this.openEditProduct(currentName);
-
-    await this.inputCategory.fill(data.category);
-    await this.inputName.fill(data.name);
-    await this.inputQuantity.fill(String(data.quantity));
-    await this.inputPrice.fill(String(data.price));
-
-    if (data.photoURL !== undefined) {
-      await this.inputPhotoUrl.fill(data.photoURL);
-    }
-
-    if (data.description !== undefined) {
-      await this.inputDescription.fill(data.description);
-    }
-
+    await this.fillProductForm(data);
     await this.submitProductBtn.click();
   }
   async isFieldMissing(field: Locator): Promise<void> {
@@ -125,5 +115,18 @@ export class ProductsPage {
   }
   async logout(): Promise<void> {
     await this.logoutBtn.click();
+  }
+
+  async expectProductData(data: ProductData): Promise<void> {
+    await expect(this.productRow(data.name)).toBeVisible();
+    await expect(this.productCategory(data.name)).toHaveText(data.category);
+    await expect(this.productQuantity(data.name)).toHaveText(
+      String(data.quantity),
+    );
+    await expect(this.productPrice(data.name)).toHaveText(`$${data.price}`);
+  }
+  async closeProductModal(): Promise<void> {
+    await this.page.keyboard.press("Escape");
+    await expect(this.productModal).toBeHidden();
   }
 }

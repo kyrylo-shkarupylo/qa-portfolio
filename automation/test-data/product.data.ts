@@ -1,4 +1,4 @@
-import { ProductData } from "../pages/product.page";
+import type { ProductData } from "../pages/product.page";
 
 export const validProduct: ProductData = {
   category: "Electronics",

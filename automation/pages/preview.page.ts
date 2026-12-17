@@ -1,4 +1,5 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator, expect } from "@playwright/test";
+import { ProductData } from "./product.page";
 
 export class PreviewPage {
   readonly page: Page;
@@ -15,5 +16,28 @@ export class PreviewPage {
     return this.page.locator(".MuiCard-root").filter({
       has: this.page.getByRole("heading", { name, exact: true }),
     });
+  }
+  async expectProductCard(data: ProductData): Promise<void> {
+    const card = this.productCard(data.name);
+
+    await expect(card).toBeVisible();
+
+    await expect(
+      card.getByRole("heading", { name: data.name, exact: true }),
+    ).toBeVisible();
+
+    await expect(
+      card.getByText(`${data.price}₴`, { exact: true }),
+    ).toBeVisible();
+
+    await expect(
+      card.getByText(`Кількість: ${data.quantity}`, { exact: true }),
+    ).toBeVisible();
+
+    if (data.description) {
+      await expect(
+        card.getByText(data.description, { exact: true }),
+      ).toBeVisible();
+    }
   }
 }
