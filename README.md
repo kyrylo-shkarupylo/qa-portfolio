@@ -17,6 +17,8 @@ The goal of this portfolio is to demonstrate manual testing skills, test documen
 The following functionality was tested:
 
 - User Login
+- User Logout
+- Access to protected pages
 - Product creation
 - Product editing
 - Product deletion
@@ -28,13 +30,13 @@ The following functionality was tested:
 
 ### Test Cases
 
-A total of **24 test cases** were created and executed.
+A total of **27 test cases** were created and executed.
 
 | Area      | Test Cases | Passed | Failed |
 | --------- | ---------: | -----: | -----: |
-| Login     |         11 |     10 |      1 |
+| Login     |         14 |     13 |      1 |
 | Products  |         13 |      7 |      6 |
-| **Total** |     **24** | **17** |  **7** |
+| **Total** |     **27** | **20** |  **7** |
 
 The application was deployed and the previously identified defects were re-tested. All 7 reported defects remain reproducible.
 

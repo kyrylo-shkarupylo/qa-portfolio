@@ -425,3 +425,98 @@ Passed
 
 **Status:**
 Failed
+
+### TC-LOGIN-12 — Access protected page without authentication
+
+**Priority:** High  
+**Type:** Functional
+
+**Preconditions:**
+
+- The user is not logged in.
+- The Login page is open.
+
+**Test Data:**
+
+- https://qa-portfolio-five-roan.vercel.app/products
+
+**Steps:**
+
+1. Enter the full URL of the Products page in the browser address bar.
+2. Press Enter.
+3. Verify the current page.
+
+**Expected Result:**
+
+- The user is redirected to the Login page. The Products page is not accessible without authentication.
+
+**Actual Result:**
+
+- The user is redirected to the Login page. The Products page is not accessible without authentication.
+
+**Status:**
+Passed
+
+### TC-LOGIN-13 — Successful logout
+
+**Priority:** High  
+**Type:** Functional
+
+**Preconditions:**
+
+- User is registered in the system.
+- The user is logged in.
+- The Products page is open.
+
+**Test Data:**
+N/A
+
+**Steps:**
+
+1. Click the Logout button.
+2. Verify the current page.
+
+**Expected Result:**
+
+- The user is successfully logged out and redirected to the Login page.
+
+**Actual Result:**
+
+- The user is successfully logged out and redirected to the Login page.
+
+**Status:**
+Passed
+
+### TC-LOGIN-14 — Access protected page after logout
+
+**Priority:** High  
+**Type:** Functional
+
+**Preconditions:**
+
+- User is registered in the system.
+- The user is logged in.
+- The Products page is open.
+
+**Test Data:**
+
+- https://qa-portfolio-five-roan.vercel.app/products
+
+**Steps:**
+
+1. Click the Logout button.
+2. Verify that the Login page is displayed.
+3. Enter the full URL of the Products page in the browser address bar.
+4. Press Enter.
+5. Verify the current page.
+
+**Expected Result:**
+
+- The user is redirected to the Login page. The Products page is not accessible after logout without re-authentication.
+
+**Actual Result:**
+
+- The user is redirected to the Login page. The Products page is not accessible after logout without re-authentication.
+
+**Status:**
+Passed
