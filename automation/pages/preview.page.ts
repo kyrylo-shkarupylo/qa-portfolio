@@ -2,11 +2,11 @@ import { Page, Locator } from "@playwright/test";
 
 export class PreviewPage {
   readonly page: Page;
-  readonly previewURL: RegExp;
+  readonly previewURL: string;
 
   constructor(page: Page) {
     this.page = page;
-    this.previewURL = /\/preview$/;
+    this.previewURL = "/preview";
   }
   productName(name: string): Locator {
     return this.page.getByText(name, { exact: true });

@@ -9,7 +9,7 @@ export class LoginPage {
   readonly errorMessage: (message: string) => Locator;
   constructor(page: Page) {
     this.page = page;
-    this.loginUrl = "https://qa-portfolio-five-roan.vercel.app/";
+    this.loginUrl = "/";
     this.loginInput = page.locator('input[name="login"]');
     this.passwordInput = page.locator('input[name="password"]');
     this.loginButton = page.getByRole("button", { name: "Login" });
