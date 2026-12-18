@@ -2,15 +2,49 @@
 
 ## Project Overview
 
-This repository contains QA documentation for an online store web application developed as part of a diploma project.
+This repository contains a QA portfolio for an online
+store web application developed as part of a diploma project.
 
-The application is built with React and includes user authentication, product management, and a product catalog.
+The application is built with React and includes user
+authentication, product management, and a product catalog.
 
-The goal of this portfolio is to demonstrate manual testing skills, test documentation, bug reporting, API testing, and basic analysis of application behavior.
+The goal of this portfolio is to demonstrate practical
+QA skills in manual testing, UI test automation,
+API testing, test documentation, defect reporting,
+and continuous integration.
+
+UI test automation is implemented using Playwright
+and TypeScript with the Page Object Model (POM)
+design pattern.
+
+## Project Highlights
+
+| Metric                        | Value |
+| ----------------------------- | ----: |
+| Manual Test Cases             |    38 |
+| Automated UI Test Cases       |    38 |
+| Supported Browsers            |     3 |
+| Configured UI Test Executions |   114 |
+| API Test Cases                |    12 |
+| Documented Defects            |     7 |
+| Defects Tracked in Jira       |     3 |
 
 ## Live Demo
 
 [Open the application](https://qa-portfolio-five-roan.vercel.app/)
+
+## Technology Stack
+
+| Technology        | Purpose                 |
+| ----------------- | ----------------------- |
+| Playwright        | UI Test Automation      |
+| TypeScript        | Automation Development  |
+| Page Object Model | Automation Architecture |
+| Postman           | API Testing             |
+| Jira              | Defect Tracking         |
+| Git & GitHub      | Version Control         |
+| GitHub Actions    | Continuous Integration  |
+| React             | Application Under Test  |
 
 ## Application Scope
 
@@ -26,19 +60,153 @@ The following functionality was tested:
 - Product card information
 - Product quantity and price validation
 
-## Testing
+## UI Test Automation
 
-### Test Cases
+Automated UI tests are implemented using Playwright
+and TypeScript.
 
-A total of **27 test cases** were created and executed.
+### Automation Features
 
-| Area      | Test Cases | Passed | Failed |
-| --------- | ---------: | -----: | -----: |
-| Login     |         14 |     13 |      1 |
-| Products  |         13 |      7 |      6 |
-| **Total** |     **27** | **20** |  **7** |
+- Page Object Model (POM)
+- Custom Playwright fixtures
+- Reusable test data
+- Positive and negative test scenarios
+- Boundary value analysis
+- Automated test data cleanup
+- Cross-browser testing
+- Expected failures for known defects
+- HTML test reports
+- Playwright Trace Viewer
+- Continuous Integration with GitHub Actions
 
-The application was deployed and the previously identified defects were re-tested. All 7 reported defects remain reproducible.
+### Automated Test Coverage
+
+| Area                     | Automated Tests |
+| ------------------------ | --------------: |
+| Login and Authentication |              14 |
+| Product Creation         |              10 |
+| Product Editing          |               9 |
+| Product Deletion         |               1 |
+| Product Catalog          |               4 |
+| **Total**                |          **38** |
+
+Tests are configured to run across three browsers:
+
+- Chromium
+- Firefox
+- WebKit
+
+The complete test suite includes 114 test executions
+across all three browsers.
+
+### Automation Architecture
+
+The automation framework follows the Page Object
+Model design pattern.
+
+- Page Objects encapsulate locators and reusable
+  UI interactions.
+- Custom fixtures provide authenticated browser
+  pages and Page Object instances.
+- Test data is maintained separately from test logic.
+- Test specifications are organized by functionality.
+- Test hooks are used to clean up created products.
+
+### Known Defects and Expected Failures
+
+Seven automated test cases are marked as expected
+failures using Playwright's `test.fail()` annotation.
+
+These tests cover documented application defects
+(BUG-001 through BUG-007).
+
+The tests validate expected application behavior
+and help detect when known defects are fixed.
+
+## Installation and Test Execution
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+```bash
+git clone https://github.com/kyrylo-shkarupylo/qa-portfolio.git
+cd qa-portfolio/automation
+npm ci
+npx playwright install
+```
+
+### Run All Tests
+
+```bash
+npx playwright test
+```
+
+### Run Tests in Chromium
+
+```bash
+npx playwright test --project=chromium
+```
+
+### Run Login Tests
+
+```bash
+npx playwright test tests/login.spec.ts
+```
+
+### Run Product Tests
+
+```bash
+npx playwright test tests/products
+```
+
+### Run Tests in Headed Mode
+
+```bash
+npx playwright test --headed
+```
+
+### Open HTML Report
+
+```bash
+npx playwright show-report
+```
+
+## Continuous Integration — GitHub Actions
+
+GitHub Actions is used to execute automated UI tests
+in a CI environment.
+
+The Playwright configuration includes:
+
+- Cross-browser test execution
+- Two retries for failed tests in CI
+- Sequential execution in CI
+- HTML test reporting
+- Trace collection on the first retry
+- Protection against accidentally committed test.only
+
+## Manual Testing
+
+### Test Cases and Results
+
+A total of **38 test cases** were created and executed.
+
+| Area                     | Test Cases | Passed | Failed |
+| ------------------------ | ---------: | -----: | -----: |
+| Login and Authentication |         14 |     13 |      1 |
+| Product Creation         |         10 |      7 |      3 |
+| Product Editing          |          9 |      6 |      3 |
+| Product Deletion         |          1 |      1 |      0 |
+| Product Catalog          |          4 |      4 |      0 |
+| **Total**                |     **38** | **31** |  **7** |
+
+A total of 7 defects were identified during testing
+and documented in the bug reports.
 
 Test cases:
 
@@ -138,6 +306,8 @@ The following API functionality was tested:
 | Create product — decimal quantity  | Failed |
 | Update product — negative quantity | Failed |
 
+**Total: 12 API test cases — 8 passed, 4 failed.**
+
 ### Key Findings
 
 The API accepts product values that should be rejected by validation:
@@ -183,12 +353,42 @@ The following testing techniques were used:
 - Authentication Testing
 - API Testing
 - Regression Testing
+- UI Test Automation
+- Cross-Browser Testing
 
 ## Project Structure
 
 ```text
 qa-portfolio/
-
+│
+├── .github/
+│   └── workflows/
+│
+├── automation/
+│   ├── fixtures/
+│   │   ├── auth.fixture.ts
+│   │   └── product.fixture.ts
+│   │
+│   ├── pages/
+│   │   ├── login.page.ts
+│   │   ├── product.page.ts
+│   │   └── preview.page.ts
+│   │
+│   ├── test-data/
+│   │   └── product.data.ts
+│   │
+│   ├── tests/
+│   │   ├── login.spec.ts
+│   │   └── products/
+│   │       ├── product-add.spec.ts
+│   │       ├── product-edit.spec.ts
+│   │       ├── product-delete.spec.ts
+│   │       └── product-preview.spec.ts
+│   │
+│   ├── package.json
+│   ├── package-lock.json
+│   └── playwright.config.ts
+│
 ├── test-cases/
 │   ├── login-test-cases.md
 │   └── product-test-cases.md
@@ -212,7 +412,11 @@ qa-portfolio/
 │   ├── BUG-004/
 │   ├── BUG-005/
 │   ├── BUG-006/
-│   └── BUG-007/
+│   ├── BUG-007/
+│   └── jira/
+│       ├── BUG-001/
+│       ├── BUG-002/
+│       └── BUG-003/
 │
 ├── api-testing/
 │   └── postman/
